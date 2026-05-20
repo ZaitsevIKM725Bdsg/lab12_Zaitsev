@@ -1,0 +1,84 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void inputMatrix(vector<vector<int>>& a, int N) {
+    cout << "Enter the elements of the matrix:\n";
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            cout << "Enter element at position [" << i << "][" << j << "]: ";
+            cin >> a[i][j];
+        }
+    }
+}
+
+void swapMaxWithMinDiagonal(vector<vector<int>>& a, int N) {
+    int maxVal = a[0][0];
+    int maxRow = 0, maxCol = 0;
+
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            if (a[i][j] > maxVal) {
+                maxVal = a[i][j];
+                maxRow = i;
+                maxCol = j;
+            }
+        }
+    }
+
+    int minDiag = a[0][0];
+    int minDiagIndex = 0;
+
+    for (int i = 0; i < N; i++) {
+        if (a[i][i] < minDiag) {
+            minDiag = a[i][i];
+            minDiagIndex = i;
+        }
+    }
+
+    int temp = a[maxRow][maxCol];
+    a[maxRow][maxCol] = a[minDiagIndex][minDiagIndex];
+    a[minDiagIndex][minDiagIndex] = temp;
+}
+
+int sumSecondRow(const vector<vector<int>>& a, int N) {
+    if (N < 2) return 0;
+
+    int sum = 0;
+    for (int j = 0; j < N; j++) {
+        sum += a[1][j];
+    }
+    return sum;
+}
+
+void printMatrix(const vector<vector<int>>& a, int N) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            cout << a[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    int N;
+
+    cout << "Enter the size of the square matrix (N): ";
+    cin >> N;
+
+    vector<vector<int>> a(N, vector<int>(N));
+
+    inputMatrix(a, N);
+
+    cout << "\nMatrix before swapping:\n";
+    printMatrix(a, N);
+
+    swapMaxWithMinDiagonal(a, N);
+
+    cout << "\nMatrix after swapping:\n";
+    printMatrix(a, N);
+
+    cout << "\nSum of the second row: " << sumSecondRow(a, N) << endl;
+
+    return 0;
+}
